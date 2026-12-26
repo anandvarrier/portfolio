@@ -3,3 +3,4 @@ dist
 _shots
 _*.log
 _*.txt
+tsconfig.tsbuildinfo
