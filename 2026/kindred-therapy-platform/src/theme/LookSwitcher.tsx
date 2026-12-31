@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import { Check, EyeOff, Palette } from 'lucide-react'
+import { Check, Palette } from 'lucide-react'
 import { cn } from '../components/ui'
 import { useTheme } from './context'
 import { THEMES, loadThemeFonts, type ThemeMeta } from './themes'
@@ -20,7 +20,7 @@ const loadAllFonts = () => THEMES.forEach((t) => loadThemeFonts(t.id))
 function Options({ onPick }: { onPick?: () => void }) {
   const { theme, setTheme } = useTheme()
   return (
-    <div role="radiogroup" aria-label="Visual direction" className="space-y-1">
+    <div role="radiogroup" aria-label="Theme" className="space-y-1">
       {THEMES.map((t: ThemeMeta) => {
         const on = theme === t.id
         return (
@@ -32,7 +32,7 @@ function Options({ onPick }: { onPick?: () => void }) {
             <Swatches colors={t.swatches} />
             <span className="min-w-0 flex-1">
               <span className="block text-[17px] leading-tight text-ink-900" style={{ fontFamily: `"${t.display}", serif` }}>{t.name}</span>
-              <span className="block truncate text-xs text-ink-500">{t.id === 'sage' ? 'Current baseline' : t.bestFor}</span>
+              <span className="block truncate text-xs text-ink-500">{t.idea}</span>
             </span>
             {on && <Check size={16} className="shrink-0 text-sage-700" aria-hidden />}
           </button>
@@ -53,9 +53,9 @@ function placement(path: string): string | null {
   return 'bottom-4 left-4'
 }
 
-/** Floating "Look" pill + panel. Mounted once by ThemeProvider; hidden with "Hide" (restored from the hub). */
+/** Floating "Look" pill + panel. Mounted once by ThemeProvider; shown on every app screen. */
 export function LookSwitcher() {
-  const { theme, switcherOn, setSwitcherOn } = useTheme()
+  const { theme, switcherOn } = useTheme()
   const loc = useLocation()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -72,7 +72,7 @@ export function LookSwitcher() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onDown) }
   }, [open])
 
-  if (!switcherOn || !pos || loc.pathname === '/') return null
+  if (!switcherOn || !pos || loc.pathname === '/' || loc.pathname === '/tour') return null
   const current = THEMES.find((t) => t.id === theme)!
 
   return (
@@ -85,15 +85,8 @@ export function LookSwitcher() {
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             className="absolute bottom-full left-0 mb-2 w-72 origin-bottom-left rounded-2xl bg-surface p-2 shadow-lift ring-1 ring-sand-200"
           >
-            <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-widest text-ink-500">Visual direction</p>
-            <Options />
-            <div className="mt-1 flex items-center justify-between border-t border-sand-200 px-2.5 pt-2 text-xs">
-              <span className="text-ink-500">Exploration only</span>
-              <button onClick={() => setSwitcherOn(false)} className="inline-flex items-center gap-1 rounded-full px-2 py-1 font-semibold text-ink-700 hover:bg-sand-100">
-                <EyeOff size={13} aria-hidden /> Hide
-              </button>
-            </div>
-          </motion.div>
+            <p className="px-2.5 pb-1.5 pt-1 text-[11px] font-semibold uppercase tracking-widest text-ink-500">Theme</p>
+            <Options />$([Environment]::NewLine)          </motion.div>
         )}
       </AnimatePresence>
       <button
@@ -109,16 +102,13 @@ export function LookSwitcher() {
 
 /** Inline version for the top of the customer Profile page on phones. */
 export function LookSwitcherInline({ className }: { className?: string }) {
-  const { switcherOn, setSwitcherOn } = useTheme()
+  const { switcherOn } = useTheme()
   useEffect(loadAllFonts, [])
   if (!switcherOn) return null
   return (
-    <section aria-label="Visual direction" className={cn('rounded-2xl bg-surface p-2 ring-1 ring-sand-200', className)}>
+    <section aria-label="Theme" className={cn('rounded-2xl bg-surface p-2 ring-1 ring-sand-200', className)}>
       <div className="flex items-center justify-between px-2.5 pb-1 pt-1">
-        <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-ink-500"><Palette size={13} aria-hidden /> Look (exploration)</p>
-        <button onClick={() => setSwitcherOn(false)} className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-ink-700 hover:bg-sand-100">
-          <EyeOff size={13} aria-hidden /> Hide
-        </button>
+        <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-ink-500"><Palette size={13} aria-hidden /> Theme</p>
       </div>
       <Options />
     </section>

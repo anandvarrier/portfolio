@@ -152,8 +152,8 @@ export function Tour() {
       <div className="mx-auto max-w-[1500px]">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Link to="/" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-ink-700 ring-1 ring-sand-300 hover:bg-sand-100">
-              <ArrowLeft size={15} aria-hidden /> Hub
+            <Link to="/explore" className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-ink-700 ring-1 ring-sand-300 hover:bg-sand-100">
+              <ArrowLeft size={15} aria-hidden /> All apps
             </Link>
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-sage-600">Guided live tour</p>
