@@ -6,11 +6,12 @@ One React codebase holds all four products so a single link can be shared:
 
 | Route | Product | Status |
 |---|---|---|
-| `/` | Portfolio hub | Done |
+| `/` | Portfolio hub with "Start here" | Done |
 | `/app` | Customer app (mobile + desktop) | Done |
-| `/therapist` | Therapist app | Next |
-| `/admin` | Admin portal | Next |
-| `/site` | Marketing website | Next |
+| `/tour` | Guided live tour: client, therapist and admin side by side | Done |
+| `/therapist` | Therapist app | Done |
+| `/admin` | Admin portal | Done |
+| `/site` | Marketing website | Done |
 
 ## Run
 
@@ -38,3 +39,8 @@ Vite, React 19, TypeScript, Tailwind CSS v4 (design tokens in `src/index.css`), 
 - `/_preview.html?entry=family` (dev helper) seeds demo data and shows four screens at phone size.
 
 All people, reviews and registration numbers are fictional.
+
+## Deploy (Netlify)
+- Connect the GitHub repo, set **Base directory** to `2026/kindred-therapy-platform`. Build settings come from `netlify.toml` (build `npm run build`, publish `dist`).
+- `vercel.json` is also included if you prefer Vercel.
+- Public demo mode keeps data in each visitor's browser. A shared live backend is planned (see `docs/05-SAAS-PLAN.md`).

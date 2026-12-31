@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Hub } from './apps/hub/Hub'
+import { Tour } from './apps/hub/Tour'
 import { AfterSession } from './apps/customer/AfterSession'
 import { Book } from './apps/customer/Book'
 import { CheckInFlow, CheckInResult, CheckIns } from './apps/customer/CheckIns'
@@ -33,6 +34,7 @@ export default function App() {
     <ThemeProvider>
     <Routes>
       <Route path="/" element={<Hub />} />
+      <Route path="/tour" element={<Tour />} />
       <Route path="/app" element={<CustomerRoot />}>
         <Route path="demo" element={<Demo />} />
         <Route element={<OnboardingLayout />}>

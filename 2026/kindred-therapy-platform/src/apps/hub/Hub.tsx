@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { ArrowUpRight, PenTool as Figma, Globe, LayoutDashboard, RotateCcw, Smartphone, Stethoscope } from 'lucide-react'
+import { ArrowUpRight, PenTool as Figma, Globe, LayoutDashboard, Play, RotateCcw, Smartphone, Stethoscope } from 'lucide-react'
 import { useEffect } from 'react'
 import { Check, Eye, FileText } from 'lucide-react'
 import { BRAND } from '../../brand'
@@ -18,6 +18,46 @@ const APPS = [
   { to: '/site', title: 'Marketing website', desc: 'Audience pages, live matching demo, employer ROI calculator.', icon: Globe, tone: 'bg-pride-soft text-pride', try: 'Try the matching demo' },
 ]
 
+const ROLES = [
+  { to: '/app/demo?entry=family', label: 'I am a client', hint: 'Customer app with a demo profile', icon: Smartphone },
+  { to: '/therapist', label: 'I am a therapist', hint: 'Signed in as Sana Qureshi', icon: Stethoscope },
+  { to: '/admin', label: 'I run operations', hint: 'Crisis desk, bookings, refunds', icon: LayoutDashboard },
+]
+
+/** First thing a visitor sees: one obvious path, plus quick role shortcuts. */
+function StartHere() {
+  return (
+    <section aria-labelledby="start-title" className="mt-6 overflow-hidden rounded-3xl bg-ink-900 p-6 text-white shadow-lift sm:p-8">
+      <p className="text-xs font-semibold uppercase tracking-widest text-sage-100">Start here · 2 minutes</p>
+      <h2 id="start-title" className="mt-2 font-serif text-2xl leading-tight sm:text-3xl">Watch one booking travel through three apps</h2>
+      <p className="mt-2 max-w-xl text-white/80">
+        A client books a session, the therapist sees it instantly, and the admin portal picks up a safety flag. Follow six short steps with the apps side by side.
+      </p>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <Link to="/tour" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink-900 hover:bg-sand-100">
+          <Play size={15} aria-hidden /> Start the guided tour
+        </Link>
+        <span className="text-sm text-white/70">or jump straight into a role:</span>
+      </div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        {ROLES.map((r) => {
+          const Icon = r.icon
+          return (
+            <Link key={r.to} to={r.to} className="flex items-center gap-3 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 transition-colors hover:bg-white/20">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/15"><Icon size={18} aria-hidden /></span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold">{r.label}</span>
+                <span className="block truncate text-xs text-white/70">{r.hint}</span>
+              </span>
+            </Link>
+          )
+        })}
+      </div>
+      <p className="mt-4 text-xs text-white/70">All people and data are fictional. Everything you do is saved in your own browser only, and Reset demo data (below) restores the start.</p>
+    </section>
+  )
+}
+
 export function Hub() {
   return (
     <div className="min-h-dvh bg-canvas px-5 py-12 sm:py-20">
@@ -27,9 +67,7 @@ export function Hub() {
         <p className="mt-3 max-w-xl text-lg text-ink-500">
           An India-first therapy platform with separate entry points for families, students, LGBTQIA+ people and employees. Four connected products on one design system and one shared backend.
         </p>
-        <div className="mt-5 rounded-2xl bg-sage-50 p-4 text-sm text-sage-900 ring-1 ring-sage-100">
-          <b>Best demo:</b> open the customer app and the therapist app in two browser windows side by side. Book a session or send a message in one, and watch it appear in the other. Crisis flags show up on the admin crisis desk live.
-        </div>
+        <StartHere />
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {APPS.map((a, i) => {
             const Icon = a.icon
@@ -155,7 +193,7 @@ function VisualDirections() {
         <a href={FIGMA_DIRECTIONS} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-semibold text-ink-900 ring-1 ring-sand-300 hover:bg-sand-100">
           <Figma size={15} aria-hidden /> Figma: page &ldquo;Visual directions&rdquo; <ArrowUpRight size={14} aria-hidden />
         </a>
-        <a href="/docs/03-VISUAL-DIRECTIONS.md" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-semibold text-ink-900 ring-1 ring-sand-300 hover:bg-sand-100">
+        <a href="https://github.com/anandvarrier/portfolio/blob/main/2026/kindred-therapy-platform/docs/03-VISUAL-DIRECTIONS.md" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full px-4 py-2 font-semibold text-ink-900 ring-1 ring-sand-300 hover:bg-sand-100">
           <FileText size={15} aria-hidden /> Spec: docs/03-VISUAL-DIRECTIONS.md
         </a>
         {!switcherOn && (
